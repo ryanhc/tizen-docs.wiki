@@ -33,4 +33,21 @@ RUN echo 'export PS1="\[\e]0;\u@\h(docker): \w\a\]${debian_chroot:+($debian_chro
 EXPOSE 22
 
 CMD ["/usr/sbin/sshd", "-D"]
+
+# docker compose -p ryanc build
+
+version: '3.8'
+services:
+  ubuntu-sshd:
+    container_name: ubuntu-sshd
+    hostname: ubuntu # hostname seen inside the docker
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        - USER=ryanc
+        - PASSWORD=ubuntu
+    ports:
+      - "2222:22"
+
 ```
