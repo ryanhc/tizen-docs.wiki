@@ -12,13 +12,13 @@ ARG DEBIAN_FRONTEND=noninteractive
 ARG USER=${USER:-ubuntu}
 ARG PASSWORD=${PASSWORD:-ubuntu}
 
-ENV SHELL /bin/bash
 ENV TZ=Asia/Seoul
 ENV USER=${USER}
 ENV PASSWORD=${PASSWORD}
 
 RUN apt update && apt install -y sudo less zsh vim git openssh-server curl net-tools &&\
-    apt -y autoremove
+    apt -y autoremove && \
+    rm -fr /var/lib/apt/lists /tmp/* /var/tmp/*
 RUN useradd -u 1000 -m -s /usr/bin/bash $USER && \
     usermod -aG sudo $USER && \
     touch /etc/sudoers && \
@@ -26,15 +26,15 @@ RUN useradd -u 1000 -m -s /usr/bin/bash $USER && \
     echo "$USER:$PASSWORD" | chpasswd && \
     mkdir -p /run/sshd && \
     ssh-keygen -A
-RUN echo 'export PS1="\[\e]0;\u@\h(docker): \w\a\]${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h(docker)\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ "' | tee -a ~/.bashrc && \
-    sed -i 's/#PermitRootLogin/PermitRootLogin no #/g' /etc/ssh/sshd_config && \
-    sed -i 's/#PasswordAuthentication/PasswordAuthentication yes #/g' /etc/ssh/sshd_config
+RUN sed -i 's/#PermitRootLogin/PermitRootLogin no #/g' /etc/ssh/sshd_config && \
+    sed -i 's/#PasswordAuthentication/PasswordAuthentication yes #/g' /etc/ssh/sshd_config && \
+    sed -i 's/UsePAM yes/#UsePAM yes/g' /etc/ssh/sshd_config
 
 EXPOSE 22
 
 CMD ["/usr/sbin/sshd", "-D"]
 
-# docker compose -p ryanc build
+# docker compose -p ryanc up -d --build
 
 version: '3.8'
 services:
@@ -49,5 +49,6 @@ services:
         - PASSWORD=ubuntu
     ports:
       - "2222:22"
+
 
 ```
