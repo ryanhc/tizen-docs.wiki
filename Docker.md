@@ -34,7 +34,8 @@ EXPOSE 22
 
 CMD ["/usr/sbin/sshd", "-D"]
 
-# docker compose -p ryanc up -d --build
+
+# docker compose up -d --build
 
 version: '3.8'
 services:
@@ -47,8 +48,8 @@ services:
       args:
         - USER=ryanc
         - PASSWORD=ubuntu
+    image: ryanc/ubuntu-sshd:latest
     ports:
       - "2222:22"
-
 
 ```
