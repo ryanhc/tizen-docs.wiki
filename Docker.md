@@ -18,7 +18,7 @@ ENV PASSWORD=${PASSWORD}
 
 RUN apt update && apt install -y sudo less zsh vim git openssh-server curl net-tools &&\
     apt -y autoremove && \
-    rm -fr /var/lib/apt/lists /tmp/* /var/tmp/*
+    rm -fr /var/lib/apt/lists/* /tmp/* /var/tmp/*
 RUN useradd -u 1000 -m -s /usr/bin/bash $USER && \
     usermod -aG sudo $USER && \
     touch /etc/sudoers && \
